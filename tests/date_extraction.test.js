@@ -17,9 +17,7 @@ global.chrome = {
 
 // jest-environment-jsdom provides global.window and global.document
 
-// Mock window.location for HTTP headers check in findTimestamps
-delete window.location;
-window.location = new URL('http://localhost');
+// jsdom provides window.location (http://localhost) for the HTTP headers check in findTimestamps
 
 global.fetch = jest.fn(() => Promise.resolve({
     headers: { get: () => null }
@@ -159,11 +157,7 @@ describe('Priority Hierarchy Validation', () => {
     });
 
     test('Priority 4: URL scan as fallback before regex scan', async () => {
-        // Test using mock document body elements instead of window.location, which jsdom protects.
-        // The script checks window.location.pathname, we mock it globally on the module since the content.js
-        // is evaluated in its own scope and we can just pass the URL logic test here.
-        // Actually, let's execute the logic within our mocked JSDOM environment by just defining it on a
-        // new object if window.location can't be mocked. Wait, earlier we deleted window.location at the top level!
+        // The script reads window.location.pathname, which jsdom does not allow replacing.
 
         const oldPathname = window.location.pathname;
 
