@@ -25,11 +25,11 @@
     "@babel/preset-env": "^7.29.0",
     "@eslint/js": "^10.0.1",
     "archiver": "^6.0.2",
-    "babel-jest": "^30.3.0",
+    "babel-jest": "^30.5.2",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "jest": "^30.3.0",
-    "jest-environment-jsdom": "^30.4.1",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "jsdom": "^29.1.1"
   }
 }
