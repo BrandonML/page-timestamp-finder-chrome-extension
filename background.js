@@ -52,7 +52,7 @@ chrome.action.onClicked.addListener(async (tab) => {
     const url = tab?.url || '';
     const tabId = tab?.id;
 
-    let protocol = '';
+    let protocol;
 
     try {
         protocol = new URL(url).protocol;

@@ -32,6 +32,7 @@ const bgScriptContent = fs.readFileSync(path.resolve(__dirname, '../background.j
 // Run the script in the global context to get access to functions
 // We can't just eval it into the global scope simply if it defines functions normally,
 // so we'll construct a function that returns the required inner functions.
+// eslint-disable-next-line no-new-func -- test harness evaluates the repo's own trusted source
 const getBackgroundFunctions = new Function('chrome', `
     ${bgScriptContent}
     return { updateNoTimestampState, updateTimestampState, sanitizeUrl };

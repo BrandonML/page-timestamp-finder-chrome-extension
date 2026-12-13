@@ -1,0 +1,45 @@
+name: Release zip
+
+# Extensions only. Dispatched by tag-release.yml on the new tag (or run by hand against a tag ref):
+# build the store zip by script, validate it, attach it to the Release.
+# Store upload stays manual. Adapt BUILD_CMD and ZIP_GLOB to the repo's build script.
+on:
+  workflow_dispatch:   # run with --ref v<version>
+
+permissions:
+  contents: write
+
+env:
+  BUILD_CMD: npm run build
+  ZIP_GLOB: 'extension-v*.zip'
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: ${{ env.BUILD_CMD }}
+      - name: Validate zip
+        run: |
+          set -e
+          ZIP=$(ls $ZIP_GLOB | head -n1)
+          test -n "$ZIP"
+          unzip -l "$ZIP" | grep -q ' manifest.json$' || { echo "manifest.json must be at the zip root"; exit 1; }
+          if unzip -l "$ZIP" | grep -Eq '(node_modules/|\.git/|\.map$|tests?/|\.test\.|\.env)'; then
+            echo "Zip contains files that must not ship"; exit 1
+          fi
+          VERSION=$(node -p "require('./manifest.json').version")
+          [ "v$VERSION" = "${GITHUB_REF_NAME}" ] || { echo "manifest version $VERSION does not match tag ${GITHUB_REF_NAME}"; exit 1; }
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+          ls -l "$ZIP"
+      - name: Attach to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" "$ZIP" --clobber

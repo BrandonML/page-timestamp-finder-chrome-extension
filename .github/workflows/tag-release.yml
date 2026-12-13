@@ -1,0 +1,45 @@
+name: Tag release
+
+# Tags the commit "v<version>" when a push to main changes the version in VERSION_FILE (package.json,
+# or manifest.json for extensions), then creates a GitHub Release with generated notes.
+# Safe on every push: no-ops when the version is unchanged or the tag already exists.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write   # to dispatch release-zip.yml (tags pushed with GITHUB_TOKEN do not trigger other workflows)
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Create tag and release if the version changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_FILE: manifest.json
+        run: |
+          set -e
+          VERSION=$(node -p "require('./$VERSION_FILE').version")
+          PREV=$(git show "HEAD^:$VERSION_FILE" 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).version)}catch{console.log('')}})")
+          if [ "$VERSION" = "$PREV" ]; then
+            echo "Version unchanged ($VERSION); no release."
+            exit 0
+          fi
+          TAG="v$VERSION"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG exists; nothing to do."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "$TAG"
+          gh release create "$TAG" --title "$TAG" --generate-notes
+          if [ -f .github/workflows/release-zip.yml ]; then
+            gh workflow run release-zip.yml --ref "$TAG"
+          fi
