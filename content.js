@@ -111,6 +111,7 @@ function findStructuredData() {
 
     for (const script of scripts) {
         try {
+            // eslint-disable-next-line no-control-regex -- intentionally strips control characters from JSON-LD text
             const sanitizedContent = script.textContent.replace(/[\u0000-\u001F]/g, ' ');
             const data = JSON.parse(sanitizedContent);
             processStructuredData(data, results);
@@ -482,6 +483,7 @@ async function displayTimestamp(pubDate, pubSource, modDate, modSource, overlayE
     chrome.runtime.sendMessage({ published: pubDate, modified: modDate });
 }
 
+/* global module */
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         formatDate,

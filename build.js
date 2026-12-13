@@ -1,6 +1,5 @@
 const archiver = require('archiver');
 const fs = require('fs');
-const path = require('path');
 
 const { version } = require('./manifest.json');
 const output = `extension-v${version}.zip`;

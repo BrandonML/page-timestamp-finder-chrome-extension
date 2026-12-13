@@ -1,5 +1,3 @@
-const fs = require('fs');
-const path = require('path');
 
 // Mock chrome API globally
 global.chrome = {

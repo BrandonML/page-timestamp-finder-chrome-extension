@@ -28,6 +28,7 @@ const path = require('path');
 const contentScriptContent = fs.readFileSync(path.resolve(__dirname, '../content.js'), 'utf-8');
 
 // Run the script in the global context
+// eslint-disable-next-line no-eval -- test harness evaluates the repo's own trusted source
 const contentModule = eval(`(function() {
     var module = {exports: {}};
     ${contentScriptContent};

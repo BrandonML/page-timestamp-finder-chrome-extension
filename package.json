@@ -1,11 +1,12 @@
 {
-  "name": "app",
+  "name": "page-timestamp-finder",
   "version": "1.4.0",
-  "description": "> <strong>Published in [Chrome Web Store](https://chromewebstore.google.com/detail/page-timestamp-finder/ilahbmmcmhcpjpfcgodgijbjadadicmg)</strong>: 4/7/2025. >  > <strong>v1.0.2 Released</strong>: 8/1/2025.",
+  "description": "Chrome extension that finds the published and last modified timestamps of any webpage.",
   "main": "background.js",
   "scripts": {
     "test": "jest",
-    "build": "node build.js"
+    "build": "node build.js",
+    "lint": "eslint ."
   },
   "repository": {
     "type": "git",
@@ -22,8 +23,11 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.0",
+    "@eslint/js": "^10.0.1",
     "archiver": "^6.0.2",
     "babel-jest": "^30.3.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "jest": "^30.3.0",
     "jest-environment-jsdom": "^30.4.1",
     "jsdom": "^29.1.1"
