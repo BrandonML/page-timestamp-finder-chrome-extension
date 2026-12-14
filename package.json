@@ -21,7 +21,7 @@
   },
   "homepage": "https://github.com/BrandonML/page-timestamp-finder-chrome-extension#readme",
   "devDependencies": {
-    "@babel/core": "^7.29.0",
+    "@babel/core": "^8.1.5",
     "@babel/preset-env": "^7.29.0",
     "@eslint/js": "^10.0.1",
     "archiver": "^6.0.2",
