@@ -1,7 +1,5 @@
 name: CI
 
-# Template. Actions are pinned to commit SHAs (Dependabot keeps them current); re-resolve if you add new actions (see templates/README.md).
-# Adapt the steps to the stack; delete steps the repo does not have (no types, no build).
 on:
   pull_request:
   push:
@@ -15,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:            # keep this name stable: the ruleset requires it
+  test: # keep this name stable: the ruleset requires it
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,10 +23,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck --if-present
       - run: npm test
       - run: npm run build --if-present
       - name: Audit dependencies
         run: npm audit --audit-level=high
-        continue-on-error: true   # make blocking once the baseline is clean
+        continue-on-error: true # make blocking once the baseline is clean

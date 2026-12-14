@@ -6,7 +6,9 @@
   "scripts": {
     "test": "jest",
     "build": "node build.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "repository": {
     "type": "git",
@@ -30,6 +32,7 @@
     "globals": "^17.15.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "jsdom": "^29.1.1"
+    "jsdom": "^29.1.1",
+    "prettier": "^3.10.2"
   }
 }

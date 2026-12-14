@@ -4,7 +4,7 @@ name: Release zip
 # build the store zip by script, validate it, attach it to the Release.
 # Store upload stays manual. Adapt BUILD_CMD and ZIP_GLOB to the repo's build script.
 on:
-  workflow_dispatch:   # run with --ref v<version>
+  workflow_dispatch: # run with --ref v<version>
 
 permissions:
   contents: write
