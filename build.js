@@ -1,11 +1,12 @@
-const archiver = require('archiver');
+// archiver 8 is ESM-only; require() of ESM works on Node 22.12+ (.nvmrc is Node 26).
+const { ZipArchive } = require('archiver');
 const fs = require('fs');
 
 const { version } = require('./manifest.json');
 const output = `extension-v${version}.zip`;
 
 const stream = fs.createWriteStream(output);
-const archive = archiver('zip', { zlib: { level: 9 } });
+const archive = new ZipArchive({ zlib: { level: 9 } });
 
 stream.on('close', () => console.log(`Built: ${output} (${archive.pointer()} bytes)`));
 archive.on('error', err => { throw err; });
