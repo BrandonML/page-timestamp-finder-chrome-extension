@@ -52,3 +52,7 @@ The extension makes no network calls except a `HEAD` request to the current page
 Simply [install the extension](https://chromewebstore.google.com/detail/page-timestamp-finder/ilahbmmcmhcpjpfcgodgijbjadadicmg?pli=1). When you're on a webpage and want to know the timestamps, just **click the extension icon**. You'll need to click the icon each time you want to check a page.
 
 Let us know if you have any feedback or suggestions!
+
+## License
+
+[ISC](LICENSE)

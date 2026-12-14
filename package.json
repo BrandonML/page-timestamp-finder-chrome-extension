@@ -15,7 +15,7 @@
     "url": "git+https://github.com/BrandonML/page-timestamp-finder-chrome-extension.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Brandon Scivolette",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
