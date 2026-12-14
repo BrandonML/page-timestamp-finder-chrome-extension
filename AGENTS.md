@@ -19,6 +19,7 @@ Finds the most reliable published and last-modified timestamps of the current pa
 | Task            | Command                                                                                        |
 | --------------- | ---------------------------------------------------------------------------------------------- |
 | Install         | `npm ci`                                                                                       |
+| Format          | `npm run format` (Prettier); CI runs `npm run format:check` before lint                        |
 | Lint            | `npm run lint` (ESLint; `no-eval`, `no-implied-eval`, `no-new-func`, `no-script-url` enforced) |
 | Test            | `npm test` (Jest, jsdom, Babel)                                                                |
 | Build store zip | `npm run build` (writes `extension-v<version>.zip`)                                            |

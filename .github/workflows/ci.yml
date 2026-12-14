@@ -1,7 +1,5 @@
 name: CI
 
-# Template. Actions are pinned to commit SHAs (Dependabot keeps them current); re-resolve if you add new actions (see templates/README.md).
-# Adapt the steps to the stack; delete steps the repo does not have (no types, no build).
 on:
   pull_request:
   push:
@@ -25,6 +23,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck --if-present
       - run: npm test
