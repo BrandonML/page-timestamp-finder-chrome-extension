@@ -55,6 +55,6 @@ Chrome Web Store submission, adding permissions or host access, adding network c
 
 ## 8. Known gotchas
 
-- No privacy policy file exists in the repo; the store listing may link one elsewhere. Add `PRIVACY.md` and link it if the listing needs it.
+- `PRIVACY.md` is the privacy policy source; the store listing should link its GitHub URL (Brandon updates the listing). Keep it in step with `content.js` network use and stored data.
 - Existing tags stop at v1.2.1 while the manifest is 1.4.0; `tag-release` only tags future version bumps.
 - No required status check is set on `main` yet (ruleset pending Brandon).

@@ -37,6 +37,16 @@ You can customize the date and time format to match your preference.
 3.  Choose your desired format for the date (e.g., `YYYY-MM-DD`, `DD/MM/YYYY`) and time (24-hour or 12-hour).
 4.  Click **"Save"**.
 
+## Permissions
+
+| Permission  | Why                                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------------------- |
+| `activeTab` | Temporary access to the current tab only after you click the extension icon. No broad host permissions. |
+| `scripting` | Injects the content script into that tab on click to read its dates.                                    |
+| `storage`   | Saves your date and time format choice (`chrome.storage.sync`).                                         |
+
+The extension makes no network calls except a `HEAD` request to the current page's own URL to read its `Last-Modified` header. See the [privacy policy](PRIVACY.md).
+
 ## To Use
 
 Simply [install the extension](https://chromewebstore.google.com/detail/page-timestamp-finder/ilahbmmcmhcpjpfcgodgijbjadadicmg?pli=1). When you're on a webpage and want to know the timestamps, just **click the extension icon**. You'll need to click the icon each time you want to check a page.
