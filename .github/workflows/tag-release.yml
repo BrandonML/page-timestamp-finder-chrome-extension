@@ -9,7 +9,7 @@ on:
 
 permissions:
   contents: write
-  actions: write   # to dispatch release-zip.yml (tags pushed with GITHUB_TOKEN do not trigger other workflows)
+  actions: write # to dispatch release-zip.yml (tags pushed with GITHUB_TOKEN do not trigger other workflows)
 
 jobs:
   tag:

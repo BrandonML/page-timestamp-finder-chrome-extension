@@ -8,12 +8,12 @@ Tired of hunting around for when a webpage was published or last updated? This [
 
 ## Features
 
-*   **Finds Both Published and Modified Dates:** The extension doesn't just look for when a page was last changed; it also finds the original publication date, giving you a complete picture of the content's timeline.
-*   **Intelligent Scanning:** It intelligently scans the webpage, checking meta tags, structured data (JSON-LD), visible content patterns, Unix timestamps, and even HTTP headers to find the most accurate dates.
-*   **Customizable Date/Time Format:** You can choose your preferred date and time format (e.g., YYYY-MM-DD vs. MM/DD/YYYY, 24-hour vs. 12-hour clock) from the options page.
-*   **Simple Interface:** Just click the extension icon to get the timestamps. A clear overlay provides the information without being intrusive.
-*   **Multi-language Support:** The extension is fully localized into 9 languages for a native experience worldwide.
-*   **Secure by Design:** Built with strict DOM sanitization rules to prevent cross-site scripting (XSS) and ensuring that timestamps are fetched and displayed safely.
+- **Finds Both Published and Modified Dates:** The extension doesn't just look for when a page was last changed; it also finds the original publication date, giving you a complete picture of the content's timeline.
+- **Intelligent Scanning:** It intelligently scans the webpage, checking meta tags, structured data (JSON-LD), visible content patterns, Unix timestamps, and even HTTP headers to find the most accurate dates.
+- **Customizable Date/Time Format:** You can choose your preferred date and time format (e.g., YYYY-MM-DD vs. MM/DD/YYYY, 24-hour vs. 12-hour clock) from the options page.
+- **Simple Interface:** Just click the extension icon to get the timestamps. A clear overlay provides the information without being intrusive.
+- **Multi-language Support:** The extension is fully localized into 9 languages for a native experience worldwide.
+- **Secure by Design:** Built with strict DOM sanitization rules to prevent cross-site scripting (XSS) and ensuring that timestamps are fetched and displayed safely.
 
 ## How It Works
 
@@ -24,9 +24,9 @@ We intelligently scan the webpage for both **published** and **modified** timest
 3.  **HTML Content Patterns:** If the above checks don't yield a result, we start looking at the visible content of the page. We search for HTML5 `<time>` elements and common phrases or CSS classes (like `.post-date` or `.updated`) that often indicate dates.
 4.  **URL Patterns:** If a publication date still hasn't been found, we scan the website's address (URL) for common date patterns (like `/2023/10/15/`) often used by blogs and news sites.
 5.  **Unix Timestamp Parsing:** Supports scanning structured elements and page content for both 10-digit (seconds) and 13-digit (milliseconds) Unix timestamps.
-6.  **HTTP `Last-Modified` Header:** As a final fallback for the *modified* date, we examine the `Last-Modified` header sent by the web server. While this can sometimes be less precise, it can still provide a useful indication.
+6.  **HTTP `Last-Modified` Header:** As a final fallback for the _modified_ date, we examine the `Last-Modified` header sent by the web server. While this can sometimes be less precise, it can still provide a useful indication.
 
-*(Note: We deliberately ignore some generic server headers and the system's "current time" to prevent the extension from incorrectly telling you an old article was just published "right now". We also reject dates that appear to be in the future.)*
+_(Note: We deliberately ignore some generic server headers and the system's "current time" to prevent the extension from incorrectly telling you an old article was just published "right now". We also reject dates that appear to be in the future.)_
 
 ## Configuration
 

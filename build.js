@@ -8,8 +8,12 @@ const output = `extension-v${version}.zip`;
 const stream = fs.createWriteStream(output);
 const archive = new ZipArchive({ zlib: { level: 9 } });
 
-stream.on('close', () => console.log(`Built: ${output} (${archive.pointer()} bytes)`));
-archive.on('error', err => { throw err; });
+stream.on('close', () =>
+  console.log(`Built: ${output} (${archive.pointer()} bytes)`),
+);
+archive.on('error', (err) => {
+  throw err;
+});
 
 archive.pipe(stream);
 
