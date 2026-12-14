@@ -56,5 +56,7 @@ Chrome Web Store submission, adding permissions or host access, adding network c
 ## 8. Known gotchas
 
 - `PRIVACY.md` is the privacy policy source; the store listing should link its GitHub URL (Brandon updates the listing). Keep it in step with `content.js` network use and stored data.
-- Existing tags stop at v1.2.1 while the manifest is 1.4.0; `tag-release` only tags future version bumps.
-- No required status check is set on `main` yet (ruleset pending Brandon).
+- Existing tags stop at v1.2.1 while the manifest is 1.4.0; `tag-release` only tags future version bumps. Backfill (tags are public, Brandon decides, issue #47): v1.2.2 `767910d`, v1.2.3 `0e1a508`, v1.3.0 `0848c08`, v1.3.1 `fae1398`, v1.3.2 `8486750`, v1.3.3 `dcdd39a`, v1.4.0 `768971e`.
+- No required status check is set on `main` yet (ruleset pending Brandon). Also pending Brandon (issue #47): LICENSE (`package.json` says ISC, no file; `author` empty), secret scanning plus push protection, auto-delete head branches (merged branches such as `chore/adopt-dev-rules` linger because agents cannot delete remote branches here).
+- Actions minutes: CI is one job per PR and push to main (about 1 to 2 minutes each); `tag-release` runs on push to main (about 1 minute). Public repo, so it does not draw on the private-repo pool.
+- Dependabot: Babel 8 and archiver 8 are adopted. `archiver` is ESM-only and loaded with `require()` in `build.js` (needs Node 22.12+). `web-ext lint` was rejected: it is Firefox-oriented and flags only Firefox-specific manifest points.
