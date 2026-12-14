@@ -57,7 +57,7 @@ Chrome Web Store submission, adding permissions or host access, adding network c
 
 - `PRIVACY.md` is the privacy policy source; the store listing should link its GitHub URL (Brandon updates the listing). Keep it in step with `content.js` network use and stored data.
 - Existing tags stop at v1.2.1 while the manifest is 1.4.0. Decision (Brandon, 2026-12-14): do not backfill; tag future releases only (`tag-release` handles it). Never move or reuse a tag.
-- Pending Brandon (issue #47), GitHub UI only: secret scanning plus push protection, ruleset on `main` requiring a PR and the `test` check, enable auto-delete of head branches (the API is blocked for agents; agents also cannot delete remote branches, so merged branches linger until it is on). License: ISC (`LICENSE`).
+- Repo settings (done 2026-12-14, issue #47): secret scanning plus push protection on; ruleset `main` active (PR and `test` check required); auto-delete head branches on. License: ISC (`LICENSE`). Agents cannot change repo settings or delete remote branches through the proxy.
 - Store listing: the privacy policy URL is deliberately not edited now (Brandon, 2026-12-14); it is updated with the next release, linking `PRIVACY.md`.
 - Actions minutes: CI is one job per PR and push to main (about 1 to 2 minutes each); `tag-release` runs on push to main (about 1 minute). Public repo, so it does not draw on the private-repo pool.
 - Dependabot: Babel 8 and archiver 8 are adopted. `archiver` is ESM-only and loaded with `require()` in `build.js` (needs Node 22.12+). `web-ext lint` was rejected: it is Firefox-oriented and flags only Firefox-specific manifest points.
